@@ -83,7 +83,12 @@ main{position:relative;z-index:1;width:min(920px,100%);margin:auto;padding:18px 
   <p class="note">নিজের পছন্দের গান যোগ করে Play চাপ দাও। গানটি তোমার ফোন থেকেই চলবে।</p>
   <label class="upload"><input type="file" id="musicFile" accept="audio/*"><span>♪ গান বেছে নাও</span></label>
   <div class="tools"><button class="btn secondary" id="playBtn">Play Music ▶</button><button class="btn secondary" id="stopBtn">Stop ■</button></div>
-  <audio id="audio" loop></audio>
+  <audio id="audio"
+       src="./song.mp3"
+       controls
+       loop
+       preload="metadata">
+  </audio>
 </section>
 <div class="footer">Made with endless love, just for Afrin ❤️<br>Happy New Year 2027 ✨</div>
 </main>
