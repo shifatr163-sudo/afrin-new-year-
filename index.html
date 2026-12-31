@@ -83,11 +83,7 @@ main{position:relative;z-index:1;width:min(920px,100%);margin:auto;padding:18px 
   <p class="note">নিজের পছন্দের গান যোগ করে Play চাপ দাও। গানটি তোমার ফোন থেকেই চলবে।</p>
   <label class="upload"><input type="file" id="musicFile" accept="audio/*"><span>♪ গান বেছে নাও</span></label>
   <div class="tools"><button class="btn secondary" id="playBtn">Play Music ▶</button><button class="btn secondary" id="stopBtn">Stop ■</button></div>
-  <audio id="audio"
-       src="./song.mp3"
-       controls
-       loop
-       preload="metadata">
+  <audio id="audio" loop></audio>
   </audio>
 </section>
 <div class="footer">Made with endless love, just for Afrin ❤️<br>Happy New Year 2027 ✨</div>
@@ -103,44 +99,6 @@ const audio=document.getElementById('audio');document.getElementById('musicFile'
   async function loadGitHubMedia() {
   const api = 'https://api.github.com/repos/shifatr163-sudo/afrin-new-year-/contents/?ref=main&per_page=100';
   const gallery = document.getElementById('gallery');
-    try {
-    const response = await fetch(api);
-    if (!response.ok) throw new Error('GitHub API error');
-
-    const files = await response.json();
-
-    const photos = files.filter(file =>
-      file.type === 'file' &&
-      /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
-    );
-
-    gallery.replaceChildren();
-
-    photos.forEach(file => {
-      const item = document.createElement('div');
-      item.className = 'memory';
-
-      const img = document.createElement('img');
-      img.src = file.download_url;
-      img.alt = 'আমাদের সুন্দর স্মৃতি ❤️';
-      img.loading = 'lazy';
-
-      item.appendChild(img);
-      gallery.appendChild(item);
-    });
-
-    const song = files.find(file =>
-      file.type === 'file' &&
-      /\.(mp3|m4a|ogg|wav)$/i.test(file.name)
-    );
-
-    if (song) {
-      audio.src = song.download_url;
-      audio.load 
-    console.error(error);
-    gallery.textContent
-
-loadGitHubMedia();
 </script>
 </body>
 </html>
