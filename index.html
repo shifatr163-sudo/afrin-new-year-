@@ -95,6 +95,52 @@ function fireworks(){const symbols=['🎆','✨','💖','🎇','💕','✦'];for
 document.getElementById('surpriseBtn').addEventListener('click',()=>{document.getElementById('surprise').classList.toggle('show');fireworks()});document.getElementById('fireworksBtn').addEventListener('click',fireworks);
 document.getElementById('photos').addEventListener('change',e=>{const gallery=document.getElementById('gallery');[...e.target.files].forEach(file=>{const url=URL.createObjectURL(file);const item=document.createElement('div');item.className='memory';const img=document.createElement('img');img.src=url;img.alt='তোমাদের স্মৃতির ছবি';item.appendChild(img);gallery.appendChild(item)})});
 const audio=document.getElementById('audio');document.getElementById('musicFile').addEventListener('change',e=>{if(e.target.files[0]){audio.src=URL.createObjectURL(e.target.files[0]);audio.load()}});document.getElementById('playBtn').addEventListener('click',()=>{if(!audio.src){alert('আগে একটি গান বেছে নাও।');return}audio.play().catch(()=>alert('গান চালু করতে আবার Play চাপ দাও।'))});document.getElementById('stopBtn').addEventListener('click',()=>{audio.pause();audio.currentTime=0});
+  async function loadGitHubMedia() {
+  const api = 'https://api.github.com/repos/shifatr163-sudo/afrin-new-year-/contents/?ref=main&per_page=100';
+  const gallery = document.getElementById('gallery');
+    try {
+    const response = await fetch(api);
+    if (!response.ok) throw new Error('GitHub API error');
+
+    const files = await response.json();
+
+    const photos = files.filter(file =>
+      file.type === 'file' &&
+      /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+    );
+
+    gallery.replaceChildren();
+
+    photos.forEach(file => {
+      const item = document.createElement('div');
+      item.className = 'memory';
+
+      const img = document.createElement('img');
+      img.src = file.download_url;
+      img.alt = 'আমাদের সুন্দর স্মৃতি ❤️';
+      img.loading = 'lazy';
+
+      item.appendChild(img);
+      gallery.appendChild(item);
+    });
+
+    const song = files.find(file =>
+      file.type === 'file' &&
+      /\.(mp3|m4a|ogg|wav)$/i.test(file.name)
+    );
+
+    if (song) {
+      audio.src = song.download_url;
+      audio.load();
+    }
+
+  } catch (error) {
+    console.error(error);
+    gallery.textContent = 'ছবি লোড করতে সমস্যা হয়েছে।';
+  }
+}
+
+loadGitHubMedia();
 </script>
 </body>
 </html>
